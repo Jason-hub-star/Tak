@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/blog-management`,
-      lastModified: updated,
+      lastModified: "2026-12-01",
       changeFrequency: "monthly",
       priority: 0.8,
     },

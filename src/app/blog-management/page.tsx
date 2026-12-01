@@ -128,14 +128,14 @@ export default function BlogManagementPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
               {cases.map((item) => (
                 <a
                   key={item.slug}
                   href={item.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group rounded-card bg-white border border-border p-6 md:p-7 shadow-card transition-[box-shadow,transform,border-color] duration-200 hover:shadow-card-hover hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="group flex flex-col rounded-card bg-white border border-border p-6 md:p-7 shadow-card transition-[box-shadow,transform,border-color] duration-200 hover:shadow-card-hover hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex flex-wrap gap-1.5">
@@ -164,11 +164,13 @@ export default function BlogManagementPage() {
                     {item.summary}
                   </p>
 
-                  <div className="mt-5 rounded-card bg-primary-50 border border-primary/15 p-4">
-                    <p className="text-sm font-semibold text-primary">
-                      {item.kpi}
-                    </p>
-                  </div>
+                  {item.kpi && (
+                    <div className="mt-5 rounded-card bg-primary-50 border border-primary/15 p-4">
+                      <p className="text-sm font-semibold text-primary">
+                        {item.kpi}
+                      </p>
+                    </div>
+                  )}
 
                   <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     {item.deliverables.map((deliverable) => (
@@ -184,7 +186,7 @@ export default function BlogManagementPage() {
                     ))}
                   </div>
 
-                  <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                  <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-semibold text-primary">
                     {item.externalLabel}
                     <ArrowUpRight
                       size={15}

@@ -54,7 +54,7 @@ export interface BlogManagementCase {
   industry: string;
   summary: string;
   deliverables: string[];
-  kpi: string;
+  kpi?: string;
   publishedAt: string;
   featured: boolean;
   tags: string[];
