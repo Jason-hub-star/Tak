@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const updated = SITE.contentUpdated;
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: BASE_URL, lastModified: updated, changeFrequency: "weekly", priority: 1 },
+    { url: BASE_URL, lastModified: "2026-12-01", changeFrequency: "weekly", priority: 1 },
     {
       url: `${BASE_URL}/services`,
       lastModified: updated,

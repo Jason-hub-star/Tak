@@ -237,7 +237,6 @@ FINAL CTA 배너 (교체안 — 적용 기본)
 6.1.1 Hero Section
 UI 요소	타입	기능 설명
 헤드카피(H1)	Text	핵심 USP를 “매출/설득” 언어로 선언
-서브카피	Text	“겉만 화려함” 대비로 포지셔닝 강화
 CTA 버튼	Button	클릭 시 Contact 섹션으로 스크롤 + 폼 포커스
 신뢰 요소	Badge/List	제공 범위(기획/촬영/원본/콘티) 1줄 요약
 
@@ -357,7 +356,7 @@ OG 이미지: 기본 템플릿(프로젝트명 + 한 줄 USP) 또는 썸네일 �
 
 Header: 로고 / 포트폴리오 / 프로세스 / 소개 / 문의
 
-Hero: H1 + Sub + CTA + 신뢰 배지
+Hero: H1 + CTA + 신뢰 배지
 
 Portfolio: Masonry Grid 12개
 
@@ -486,7 +485,7 @@ Header:
 Hero:
 
 - `Our Work & Answers` 유형의 "성과 + 신뢰" 메시지 구조 적용
-- H1은 2행 이내, 서브카피는 2문장 이내로 제한
+- 헤드라인과 CTA는 화면 중앙에 정렬한다. 좁은 화면에서는 단어 단위로 줄바꿈한다.
 
 Portfolio Masonry:
 

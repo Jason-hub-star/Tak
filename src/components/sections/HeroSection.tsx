@@ -10,7 +10,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative isolate overflow-hidden section-padding pt-32 md:pt-40 lg:pt-48 pb-16 lg:pb-24"
+      className="relative isolate overflow-hidden section-padding min-h-[48rem] sm:min-h-[40rem] lg:min-h-[48rem] pt-40 md:pt-48 lg:pt-56 pb-16 lg:pb-24"
     >
       {/* 배경 영상 — poster를 기본으로 깔고, 안전조건 통과 시에만 영상을 얹음
           (모바일=경량 영상 / Save-Data·느린망·reduced-motion=poster 유지) */}
@@ -52,27 +52,12 @@ export default function HeroSection() {
 
         {/* Headline */}
         <Reveal immediate delay={0.08}>
-          <h1 className="mt-6 text-display-sm md:text-display-md lg:text-display-lg xl:text-[5.25rem] tracking-tight text-foreground break-keep text-balance">
-            {HERO_COPY.headline}
+          <h1 className="mt-6 text-display-sm md:text-display-md lg:text-display-lg lg:max-xl:text-[4rem] xl:text-[5.25rem] tracking-tight text-foreground break-keep text-balance">
+            {HERO_COPY.headline}{" "}
             <br className="sm:hidden" />
             <span className="text-[#A44549]">{HERO_COPY.headlineAccent}</span>
             {HERO_COPY.headlineSuffix}
           </h1>
-        </Reveal>
-
-        {/* Sub */}
-        <Reveal immediate delay={0.15} y={16}>
-          <p className="mt-6 text-base md:text-lg text-[#393332] max-w-2xl mx-auto leading-relaxed break-keep text-pretty">
-            {/* 모바일(sm 미만)에서만 구절 단위로 줄바꿈, 데스크톱에서는 한 문단으로 */}
-            <span className="hidden sm:inline">{HERO_COPY.sub}</span>
-            <span className="sm:hidden">
-              {HERO_COPY.subLines?.map((line, idx) => (
-                <span key={idx} className="block">
-                  {line}
-                </span>
-              ))}
-            </span>
-          </p>
         </Reveal>
 
         {/* CTA */}
