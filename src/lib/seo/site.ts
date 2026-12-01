@@ -19,7 +19,7 @@ export const SITE = {
   social: {
     kakao: "https://open.kakao.com/o/suSdZzs",
     smartstore: "https://smartstore.naver.com/takdijang",
-    instagram: "https://www.instagram.com/casamond_tak/",
+    instagram: "https://www.instagram.com/casamond_takdijang/",
     youtube: "https://www.youtube.com/@takdijang",
   },
   /**
