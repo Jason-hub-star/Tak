@@ -23,20 +23,6 @@ export const BLOG_MANAGEMENT_CASES: BlogManagementCase[] = [
     externalLabel: "블로그 바로가기",
   },
   {
-    slug: "autodoorshop",
-    title: "KB자동중문 · 블로그 운영",
-    clientType: "자동중문 시공 전문",
-    industry: "인테리어 · 홈",
-    summary:
-      "현관 구조에 맞춘 자동중문 시공 사례를 소개하고, 설치 조건과 정전 시 수동 개폐처럼 상담 전에 궁금한 점을 글로 정리했습니다.",
-    deliverables: ["시공 사례", "설치 안내", "상담 가이드"],
-    publishedAt: "2026-12-01",
-    featured: false,
-    tags: ["자동중문", "시공 콘텐츠"],
-    externalUrl: "https://blog.naver.com/autodoorshop",
-    externalLabel: "블로그 바로가기",
-  },
-  {
     slug: "doormanager",
     title: "중문 매니저 · 블로그 운영",
     clientType: "현관중문 시공 전문",
