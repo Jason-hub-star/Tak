@@ -8,6 +8,52 @@ import type { PortfolioItemData } from "@/types";
  */
 export const PORTFOLIO_ITEMS: PortfolioItemData[] = [
   {
+    slug: "geumgang-arch-door-branding",
+    title: "금강이지스 아치형 중문 브랜딩 사례",
+    clientType: "현관중문 브랜드",
+    category: ["브랜딩", "블로그 운영"],
+    industry: "인테리어",
+    deliverables: ["콘텐츠 기획", "대표 썸네일 편집", "블로그 운영"],
+    kpi: "시공 사진으로 중문의 특징을 보여주는 콘텐츠",
+    publishedAt: "2026-12-19",
+    featured: false,
+    tags: ["현관중문", "브랜딩", "블로그 운영"],
+    caseStudy: {
+      summary:
+        "금강이지스가 시공한 아치형 중문을 스타트업 깔쌈 인테리어가 전후 사진과 블로그 썸네일로 소개했습니다.",
+      heroAlt: "현관 안쪽에서 바라본 흰색 아치형 원슬라이딩 중문",
+      installation:
+        "금강이지스는 아파트 현관과 복도 사이에 한쪽으로 밀어 여는 중문을 설치했습니다. 복도에서 찍은 두 사진을 나란히 보면 열린 현관에 흰 프레임과 둥근 아치가 들어선 모습이 보입니다.",
+      branding:
+        "깔쌈 인테리어는 처음 보는 사람도 문의 모양과 여는 방식을 알 수 있도록 시공 사진을 골랐습니다. ‘원슬라이딩에 아치를 더하면?’을 썸네일 문구로 쓰고, 같은 현장의 시공 전후를 비교할 수 있게 정리했습니다.",
+      photos: {
+        before: {
+          file: "01-before.jpg",
+          alt: "중문을 달기 전 복도에서 바라본 현관 입구",
+          caption: "시공 전 · 중문이 없던 현관",
+        },
+        after: {
+          file: "02-after.jpg",
+          alt: "같은 복도에서 바라본 시공 후의 흰색 아치형 중문",
+          caption: "시공 후 · 흰색 아치형 중문",
+        },
+        cover: {
+          file: "03-blog-cover.jpg",
+          alt: "원슬라이딩에 아치를 더하면? 문구와 시공 사진이 담긴 블로그 썸네일",
+          caption: "깔쌈 인테리어가 편집한 블로그 썸네일",
+        },
+      },
+      source: {
+        href: "https://blog.naver.com/artdoorstore/224521592452",
+        label: "금강이지스 시공 원문 보기",
+      },
+      development: {
+        href: "https://blogger2924.tistory.com/29",
+        label: "현관 3연동 중문 교체 미리보기",
+      },
+    },
+  },
+  {
     slug: "takmong-wadiz",
     title: "탁몽 · 와디즈 펀딩 상세페이지",
     clientType: "자사 브랜드",

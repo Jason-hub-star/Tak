@@ -132,9 +132,9 @@ export default function BlogManagementPage() {
               {cases.map((item) => (
                 <a
                   key={item.slug}
-                  href={item.externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={item.detailHref ?? item.externalUrl}
+                  target={item.detailHref ? undefined : "_blank"}
+                  rel={item.detailHref ? undefined : "noopener noreferrer"}
                   className="group flex flex-col rounded-card bg-white border border-border p-6 md:p-7 shadow-card transition-[box-shadow,transform,border-color] duration-200 hover:shadow-card-hover hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <div className="flex items-start justify-between gap-4">
@@ -187,7 +187,7 @@ export default function BlogManagementPage() {
                   </div>
 
                   <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-semibold text-primary">
-                    {item.externalLabel}
+                    {item.detailHref ? "사례 자세히 보기" : item.externalLabel}
                     <ArrowUpRight
                       size={15}
                       strokeWidth={2.5}

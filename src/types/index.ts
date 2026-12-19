@@ -1,5 +1,25 @@
 import type { MediaAsset } from "@/lib/content/media";
 
+interface PortfolioCasePhoto {
+  file: string;
+  alt: string;
+  caption: string;
+}
+
+export interface PortfolioCaseStudy {
+  summary: string;
+  heroAlt: string;
+  installation: string;
+  branding: string;
+  photos: {
+    before: PortfolioCasePhoto;
+    after: PortfolioCasePhoto;
+    cover: PortfolioCasePhoto;
+  };
+  source: NavLink;
+  development: NavLink;
+}
+
 /** 포트폴리오 콘텐츠 스키마 (PRD 4.2) */
 export interface PortfolioItem {
   slug: string;
@@ -17,6 +37,7 @@ export interface PortfolioItem {
   /** 목록/추천에서 먼저 보여줄 수동 우선순위. 낮을수록 먼저 노출 */
   displayOrder?: number;
   detailImages: MediaAsset[];
+  caseStudy?: PortfolioCaseStudy;
   /** 외부 링크 항목(와디즈 펀딩·블로그 운영 등). 있으면 내부 상세페이지 대신 외부로 연결 */
   externalUrl?: string;
   /** 외부 링크 버튼 라벨 (예: "와디즈에서 보기") */
@@ -37,6 +58,7 @@ export interface PortfolioItemData {
   publishedAt: string;
   featured: boolean;
   tags: string[];
+  caseStudy?: PortfolioCaseStudy;
   /** 목록/추천에서 먼저 보여줄 수동 우선순위. 낮을수록 먼저 노출 */
   displayOrder?: number;
   /** 외부 링크 항목이면 채운다(와디즈·네이버 블로그 등). 내부 상세페이지를 생성하지 않음 */
@@ -60,6 +82,7 @@ export interface BlogManagementCase {
   tags: string[];
   externalUrl: string;
   externalLabel: string;
+  detailHref?: string;
 }
 
 /** 문의 폼 페이로드 (PRD InquiryPayload) */

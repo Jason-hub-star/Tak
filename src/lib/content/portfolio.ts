@@ -20,6 +20,7 @@ function resolveItem(data: (typeof PORTFOLIO_ITEMS)[number]): PortfolioItem {
     tags: data.tags,
     displayOrder: data.displayOrder,
     detailImages: images.detailImages,
+    caseStudy: data.caseStudy,
     externalUrl: data.externalUrl,
     externalLabel: data.externalLabel,
     productHref: data.productHref,

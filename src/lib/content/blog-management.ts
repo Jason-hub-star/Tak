@@ -21,6 +21,7 @@ export const BLOG_MANAGEMENT_CASES: BlogManagementCase[] = [
     tags: ["블로그운영", "콘텐츠마케팅", "검색노출"],
     externalUrl: "https://blog.naver.com/artdoorstore",
     externalLabel: "블로그 바로가기",
+    detailHref: "/portfolio/geumgang-arch-door-branding",
   },
   {
     slug: "doormanager",

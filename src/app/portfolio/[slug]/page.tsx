@@ -12,6 +12,7 @@ import { KAKAO_CHANNEL_URL } from "@/lib/constants";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingCTA from "@/components/layout/FloatingCTA";
+import { PortfolioCaseStudy } from "@/components/sections/PortfolioCaseStudy";
 import { DetailMedia } from "@/components/ui/DetailMedia";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { creativeWorkSchema, breadcrumbSchema } from "@/lib/seo/schema";
@@ -31,13 +32,14 @@ export function generateMetadata({
   if (!result) return { title: "포트폴리오" };
 
   const { item } = result;
+  const description = item.caseStudy?.summary;
   return {
     title: item.title,
-    description: `${item.industry} 분야 ${item.category.join("/")} 프로젝트 — ${item.kpi}`,
+    description: description ?? `${item.industry} 분야 ${item.category.join("/")} 프로젝트 — ${item.kpi}`,
     alternates: { canonical: `/portfolio/${params.slug}` },
     openGraph: {
       title: item.title,
-      description: `${item.industry} 분야 ${item.category.join("/")} 프로젝트`,
+      description: description ?? `${item.industry} 분야 ${item.category.join("/")} 프로젝트`,
       images: item.thumbnail ? [{ url: item.thumbnail }] : undefined,
     },
   };
@@ -52,6 +54,7 @@ export default function PortfolioDetailPage({
   if (!result) notFound();
 
   const { item } = result;
+  const { caseStudy } = item;
   const related = getRelatedPortfolios(params.slug, 3);
 
   return (
@@ -60,7 +63,7 @@ export default function PortfolioDetailPage({
         data={[
           creativeWorkSchema({
             title: item.title,
-            description: `${item.industry} 분야 ${item.category.join("/")} 프로젝트 — ${item.kpi}`,
+            description: caseStudy?.summary ?? `${item.industry} 분야 ${item.category.join("/")} 프로젝트 — ${item.kpi}`,
             path: `/portfolio/${params.slug}`,
             image: item.thumbnail,
           }),
@@ -73,53 +76,59 @@ export default function PortfolioDetailPage({
       />
       <Header />
       <main className="pt-24 pb-20">
-        <article className="container-main max-w-4xl px-5 md:px-8">
+        <article className={`container-main px-5 md:px-8 ${caseStudy ? "max-w-6xl" : "max-w-4xl"}`}>
           {/* Back link */}
           <Link
-            href="/#portfolio"
+            href={caseStudy ? "/portfolio" : "/#portfolio"}
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
           >
             <ArrowLeft size={16} />
             포트폴리오로 돌아가기
           </Link>
 
-          {/* 상단: 타이틀 + 태그 + 한 줄 성과 */}
-          <header className="mb-10">
-            <div className="flex flex-wrap gap-2 mb-4">
-              {item.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-medium"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-            <h1 className="text-display-sm md:text-display-md font-bold text-foreground leading-tight">
-              {item.title}
-            </h1>
-            <p className="mt-3 text-muted-foreground text-base md:text-lg">
-              {item.industry} · {item.kpi}
-            </p>
-          </header>
+          {caseStudy ? (
+            <PortfolioCaseStudy item={item} study={caseStudy} />
+          ) : (
+            <>
+              {/* 상단: 타이틀 + 태그 + 한 줄 성과 */}
+              <header className="mb-10">
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-medium"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h1 className="text-display-sm md:text-display-md font-bold text-foreground leading-tight">
+                  {item.title}
+                </h1>
+                <p className="mt-3 text-muted-foreground text-base md:text-lg">
+                  {item.industry} · {item.kpi}
+                </p>
+              </header>
 
-          {/* ── 상세 이미지 갤러리 (상세페이지 스타일) ── */}
-          {item.detailImages.length > 0 && (
-            <div className="rounded-card-lg overflow-hidden bg-white mb-12">
-              {item.detailImages.map((asset, i) => (
-                <DetailMedia
-                  key={asset.src || i}
-                  asset={asset}
-                  alt={`${item.title} ${i + 1}`}
-                  sizes="(max-width: 896px) 100vw, 860px"
-                  priority={i === 0}
-                />
-              ))}
-            </div>
+              {/* ── 상세 이미지 갤러리 (상세페이지 스타일) ── */}
+              {item.detailImages.length > 0 && (
+                <div className="rounded-card-lg overflow-hidden bg-white mb-12">
+                  {item.detailImages.map((asset, i) => (
+                    <DetailMedia
+                      key={asset.src || i}
+                      asset={asset}
+                      alt={`${item.title} ${i + 1}`}
+                      sizes="(max-width: 896px) 100vw, 860px"
+                      priority={i === 0}
+                    />
+                  ))}
+                </div>
+              )}
+            </>
           )}
 
           {/* 제공 범위 체크리스트 */}
-          <div className="rounded-card bg-white shadow-card p-6 md:p-8 mb-12">
+          <div className="mx-auto mb-12 max-w-4xl rounded-card bg-white p-6 shadow-card md:p-8">
             <h2 className="text-lg font-bold text-foreground mb-4">
               제공 범위
             </h2>
@@ -139,12 +148,12 @@ export default function PortfolioDetailPage({
           </div>
 
           {/* CTA */}
-          <div className="flex flex-col sm:flex-row gap-3 mb-16">
+          <div className="mx-auto mb-16 flex max-w-4xl flex-col gap-3 sm:flex-row">
             <a
-              href="/#contact"
+              href={caseStudy ? "/contact" : "/#contact"}
               className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary-700 transition-colors shadow-cta"
             >
-              무료 상담 신청
+              {caseStudy ? "우리 시공 사례도 상담하기" : "무료 상담 신청"}
             </a>
             <a
               href={KAKAO_CHANNEL_URL}
