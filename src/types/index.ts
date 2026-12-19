@@ -72,6 +72,7 @@ export interface PortfolioItemData {
 export interface BlogManagementCase {
   slug: string;
   title: string;
+  image: { src: string; alt: string };
   clientType: string;
   industry: string;
   summary: string;

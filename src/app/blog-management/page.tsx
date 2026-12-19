@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   ArrowUpRight,
   Check,
@@ -117,13 +118,13 @@ export default function BlogManagementPage() {
           </div>
         </section>
 
-        <section className="section-padding pt-0">
+        <section id="cases" aria-labelledby="cases-title" className="section-padding scroll-mt-24 pt-0">
           <div className="container-main">
             <div className="mb-6">
               <span className="text-sm font-semibold tracking-wide text-primary">
                 CASES
               </span>
-              <h2 className="mt-2 text-display-sm font-bold text-foreground">
+              <h2 id="cases-title" className="mt-2 text-display-sm font-bold text-foreground">
                 운영 사례
               </h2>
             </div>
@@ -135,9 +136,20 @@ export default function BlogManagementPage() {
                   href={item.detailHref ?? item.externalUrl}
                   target={item.detailHref ? undefined : "_blank"}
                   rel={item.detailHref ? undefined : "noopener noreferrer"}
-                  className="group flex flex-col rounded-card bg-white border border-border p-6 md:p-7 shadow-card transition-[box-shadow,transform,border-color] duration-200 hover:shadow-card-hover hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  aria-labelledby={`case-title-${item.slug}`}
+                  className="group flex flex-col overflow-hidden rounded-card border border-border bg-white shadow-card transition-shadow duration-200 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="relative aspect-square overflow-hidden bg-muted">
+                    <Image
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      fill
+                      sizes="(max-width: 1023px) 95vw, (max-width: 1439px) 47vw, 650px"
+                      className="object-contain"
+                    />
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-6 md:p-7">
                     <div className="flex flex-wrap gap-1.5">
                       {item.tags.map((tag) => (
                         <Badge key={tag} variant="accent" size="sm">
@@ -145,55 +157,48 @@ export default function BlogManagementPage() {
                         </Badge>
                       ))}
                     </div>
-                    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:rotate-12">
+
+                    <h3 id={`case-title-${item.slug}`} className="mt-4 text-xl font-bold text-foreground transition-colors break-keep group-hover:text-primary md:text-2xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {item.clientType} · {item.industry}
+                    </p>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground break-keep text-pretty">
+                      {item.summary}
+                    </p>
+
+                    {item.kpi && (
+                      <div className="mt-5 rounded-card bg-primary-50 border border-primary/15 p-4">
+                        <p className="text-sm font-semibold text-primary">
+                          {item.kpi}
+                        </p>
+                      </div>
+                    )}
+
+                    <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      {item.deliverables.map((deliverable) => (
+                        <div
+                          key={deliverable}
+                          className="flex items-center gap-2 text-sm text-foreground"
+                        >
+                          <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary">
+                            <Check size={12} strokeWidth={3} />
+                          </span>
+                          {deliverable}
+                        </div>
+                      ))}
+                    </div>
+
+                    <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-semibold text-primary">
+                      {item.detailHref ? "사례 자세히 보기" : item.externalLabel}
                       <ArrowUpRight
-                        size={18}
+                        size={15}
                         strokeWidth={2.5}
                         aria-hidden="true"
                       />
                     </span>
                   </div>
-
-                  <h3 className="mt-5 text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors break-keep">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {item.clientType} · {item.industry}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground break-keep text-pretty">
-                    {item.summary}
-                  </p>
-
-                  {item.kpi && (
-                    <div className="mt-5 rounded-card bg-primary-50 border border-primary/15 p-4">
-                      <p className="text-sm font-semibold text-primary">
-                        {item.kpi}
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    {item.deliverables.map((deliverable) => (
-                      <div
-                        key={deliverable}
-                        className="flex items-center gap-2 text-sm text-foreground"
-                      >
-                        <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary">
-                          <Check size={12} strokeWidth={3} />
-                        </span>
-                        {deliverable}
-                      </div>
-                    ))}
-                  </div>
-
-                  <span className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-semibold text-primary">
-                    {item.detailHref ? "사례 자세히 보기" : item.externalLabel}
-                    <ArrowUpRight
-                      size={15}
-                      strokeWidth={2.5}
-                      aria-hidden="true"
-                    />
-                  </span>
                 </a>
               ))}
             </div>

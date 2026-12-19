@@ -10,6 +10,10 @@ export const BLOG_MANAGEMENT_CASES: BlogManagementCase[] = [
   {
     slug: "artdoorstore",
     title: "금강이지스 현관중문 · 블로그 운영",
+    image: {
+      src: "/portfolio/geumgang-arch-door-branding/03-blog-cover.jpg",
+      alt: "금강이지스 아치형 중문 썸네일. 원슬라이딩에 아치를 더하면?",
+    },
     clientType: "현관중문 브랜드",
     industry: "인테리어 · 홈",
     summary:
@@ -26,6 +30,10 @@ export const BLOG_MANAGEMENT_CASES: BlogManagementCase[] = [
   {
     slug: "doormanager",
     title: "중문 매니저 · 블로그 운영",
+    image: {
+      src: "/blog-management/doormanager-cover.jpg",
+      alt: "중문 매니저 세로 살 중문 썸네일. 상가 중문은 공간마다 다르게",
+    },
     clientType: "현관중문 시공 전문",
     industry: "인테리어 · 홈",
     summary:
